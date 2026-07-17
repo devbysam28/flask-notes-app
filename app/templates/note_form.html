@@ -1,0 +1,74 @@
+<!-- app/templates/note_form.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <!-- Header Block Contextual Adjustments -->
+    <div class="form-header-zone">
+        <h1 class="page-title">
+            {% if note %}
+                <i class="fa-solid fa-pen-to-square header-form-icon"></i> Edit Note
+            {% else %}
+                <i class="fa-solid fa-circle-plus header-form-icon"></i> Create New Note
+            {% endif %}
+        </h1>
+        <p class="form-subtitle">Capture your ideas, thoughts, or tasks securely.</p>
+    </div>
+
+    <!-- Main Content Input Form Block -->
+    <form action="{% if note %}{{ url_for('main.edit_note', note_id=note.id) }}{% else %}{{ url_for('main.create_note') }}{% endif %}" method="POST" class="interactive-form">
+        
+        <!-- Note Title Area Section -->
+        <div class="form-group-item">
+            <label for="title" class="form-label-text">Title</label>
+            <input 
+                type="text" 
+                id="title" 
+                name="title" 
+                class="form-input-element" 
+                placeholder="Enter a catchy title..." 
+                value="{{ note.title if note else '' }}"
+                maxlength="150"
+                autofocus
+            >
+            <small class="form-input-hint">Maximum length is 150 characters. Leaving it blank defaults to "Untitled Note".</small>
+        </div>
+
+        <!-- Note Text Body Area Content Section -->
+        <div class="form-group-item">
+            <label for="content" class="form-label-text">Content</label>
+            <textarea 
+                id="content" 
+                name="content" 
+                class="form-textarea-element" 
+                placeholder="Start typing your thoughts here..." 
+                rows="12"
+            >{{ note.content if note else '' }}</textarea>
+        </div>
+
+        <!-- Meta Informational Footnote display if Editing an instance -->
+        {% if note %}
+        <div class="form-meta-timeline">
+            <div class="meta-time-stamp">
+                <i class="fa-regular fa-calendar-plus"></i> 
+                <strong>Created:</strong> {{ note.created_at.strftime('%b %d, %Y at %I:%M %p') }}
+            </div>
+            <div class="meta-time-stamp">
+                <i class="fa-regular fa-clock"></i> 
+                <strong>Last Updated:</strong> {{ note.updated_at.strftime('%b %d, %Y at %I:%M %p') }}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Interactive Form Call-to-Action Control Button Section -->
+        <div class="form-actions-row">
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary-outline">
+                <i class="fa-solid fa-arrow-left"></i> Cancel
+            </a>
+            <button type="submit" class="btn btn-primary-action">
+                <i class="fa-solid fa-floppy-disk"></i> Save Note
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

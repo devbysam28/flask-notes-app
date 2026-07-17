@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% macro render_note_card(note) %}
+<div class="note-card-item {% if note.is_pinned %}pinned-state{% elif note.is_favorite %}favorite-state{% endif %}">
+    <div class="card-header-row">
+        <h3 class="card-title-text">{{ note.title }}</h3>
+        
+        <div class="card-action-badges" style="display: flex; gap: 0.25rem;">
+            <form action="{{ url_for('main.toggle_pin', note_id=note.id) }}" method="POST" class="quick-action-badge-form">
+                <button type="submit" class="{% if note.is_pinned %}active-pin-btn{% endif %}" title="Pin Note">
+                    <i class="fa-solid fa-thumbtack"></i>
+                </button>
+            </form>
+            
+            <form action="{{ url_for('main.toggle_favorite', note_id=note.id) }}" method="POST" class="quick-action-badge-form">
+                <button type="submit" class="{% if note.is_favorite %}active-fav-btn{% endif %}" title="Favorite Note">
+                    <i class="fa-solid fa-star"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <p class="card-body-description">
+        {{ note.content | truncate(150, true, '...') if note.content else 'No additional text content.' }}
+    </p>
+
+    <div class="card-footer-metrics">
+        <div class="card-date-stamp">
+            <i class="fa-regular fa-clock"></i> 
+            <span>{{ note.updated_at.strftime('%b %d, %Y') }}</span>
+        </div>
+        
+        <div class="card-modification-actions">
+            <a href="{{ url_for('main.edit_note', note_id=note.id) }}" class="card-action-trigger" title="Edit">
+                <i class="fa-regular fa-pen-to-square"></i>
+            </a>
+            <form action="{{ url_for('main.delete_note', note_id=note.id) }}" method="POST" class="delete-note-form" style="display: inline;">
+                <button type="submit" class="card-action-trigger delete-btn" title="Delete">
+                    <i class="fa-regular fa-trash-can"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endmacro %}
+
+{% block content %}
+<div class="dashboard-header">
+    <div class="welcome-zone">
+        <h1 class="page-title">My Notes</h1>
+        <p class="subtitle-text">Capture your thoughts, ideas, and tasks.</p>
+    </div>
+    
+    <div class="search-filter-bar">
+        <form action="{{ url_for('main.dashboard') }}" method="GET" class="search-form">
+            <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input 
+                    type="text" 
+                    name="search" 
+                    placeholder="Search through your titles or content..." 
+                    value="{{ search_query if search_query else '' }}" 
+                    class="search-field"
+                    autocomplete="off"
+                >
+            </div>
+        </form>
+    </div>
+
+    <div class="header-action-zone">
+        <a href="{{ url_for('main.create_note') }}" class="btn btn-primary-action">
+            <i class="fa-solid fa-plus"></i> New Note
+        </a>
+    </div>
+</div>
+
+{% if not pinned_notes and not favorite_notes and not regular_notes %}
+    <div class="empty-state-canvas">
+        <div class="empty-graphic-box">
+            <i class="fa-regular fa-clipboard"></i>
+        </div>
+        <h3 class="empty-title-text">Your notebook is empty</h3>
+        <p class="empty-explanation-text">You haven't created any notes yet! Tap the button below to add your first entry.</p>
+        <div class="empty-actions">
+            <a href="{{ url_for('main.create_note') }}" class="btn btn-primary-action">Create Your First Note</a>
+        </div>
+    </div>
+{% else %}
+    {% if pinned_notes %}
+    <section class="notes-dashboard-section">
+        <h2 class="section-indicator-title pinned"><i class="fa-solid fa-thumbtack"></i> Pinned Notes</h2>
+        <div class="notes-grid-layout">
+            {% for note in pinned_notes %}
+                {{ render_note_card(note) }}
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if favorite_notes %}
+    <section class="notes-dashboard-section">
+        <h2 class="section-indicator-title favorites"><i class="fa-solid fa-star"></i> Favorite Notes</h2>
+        <div class="notes-grid-layout">
+            {% for note in favorite_notes %}
+                {{ render_note_card(note) }}
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if regular_notes %}
+    <section class="notes-dashboard-section">
+        <h2 class="section-indicator-title">All Notes</h2>
+        <div class="notes-grid-layout">
+            {% for note in regular_notes %}
+                {{ render_note_card(note) }}
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+{% endif %}
+{% endblock %}

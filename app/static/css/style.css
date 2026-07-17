@@ -1,0 +1,686 @@
+/* app/static/css/style.css */
+
+/* --------------------------------------------------------------------------
+   1. Root variables & Global Resets
+-------------------------------------------------------------------------- */
+:root {
+    --bg-primary: #f8fafc;
+    --bg-sidebar: #ffffff;
+    --border-color: #e2e8f0;
+    
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --text-inverse: #ffffff;
+    
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #eeeffe;
+    
+    --accent-pin: #ea580c;
+    --accent-pin-light: #fff7ed;
+    --accent-fav: #e11d48;
+    --accent-fav-light: #fff1f2;
+    
+    --danger-color: #ef4444;
+    --danger-hover: #dc2626;
+    
+    --success-color: #10b981;
+    --success-bg: #ecfdf5;
+    
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
+    
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    
+    --sidebar-width: 260px;
+    --transition-speed: 0.2s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   2. Main Layout Structure Setup
+-------------------------------------------------------------------------- */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Sidebar Styling Section */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    position: fixed;
+    height: 100vh;
+    z-index: 100;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+    padding-left: 0.5rem;
+}
+
+.brand-icon {
+    font-size: 1.75rem;
+    color: var(--primary-color);
+}
+
+.brand-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-grow: 1;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-speed) ease;
+}
+
+.menu-item i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+.menu-item:hover {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+}
+
+.menu-item.active {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+}
+
+.sidebar-footer {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.portfolio-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+/* Workspace Frame */
+.main-content {
+    margin-left: var(--sidebar-width);
+    flex-grow: 1;
+    padding: 2.5rem 3rem;
+    max-width: 1400px;
+    width: calc(100% - var(--sidebar-width));
+}
+
+/* --------------------------------------------------------------------------
+   3. Notifications (Flash Messaging)
+-------------------------------------------------------------------------- */
+.flash-container {
+    margin-bottom: 2rem;
+}
+
+.flash-message {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+    animation: slideDown 0.3s ease-out;
+}
+
+.alert-success {
+    background-color: var(--success-bg);
+    border-left: 4px solid var(--success-color);
+    color: #065f46;
+}
+
+.alert-danger {
+    background-color: #fef2f2;
+    border-left: 4px solid var(--danger-color);
+    color: #991b1b;
+}
+
+.close-flash-btn {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    font-size: 1.1rem;
+    opacity: 0.7;
+    transition: opacity var(--transition-speed);
+}
+
+.close-flash-btn:hover {
+    opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   4. Dashboard Header & Actions Layout
+-------------------------------------------------------------------------- */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.welcome-zone .page-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.25rem;
+}
+
+.welcome-zone .subtitle-text {
+    color: var(--text-muted);
+}
+
+.search-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-grow: 1;
+    max-width: 500px;
+}
+
+.search-form {
+    width: 100%;
+}
+
+.search-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.search-input-wrapper i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+.search-field {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    background-color: var(--bg-sidebar);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-speed);
+}
+
+.search-field:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.clear-search-btn {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.clear-search-btn:hover {
+    color: var(--text-main);
+}
+
+/* --------------------------------------------------------------------------
+   5. Buttons System
+-------------------------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all var(--transition-speed);
+    border: 1px solid transparent;
+}
+
+.btn-primary-action {
+    background-color: var(--primary-color);
+    color: var(--text-inverse);
+}
+
+.btn-primary-action:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary-outline {
+    background-color: transparent;
+    border-color: var(--border-color);
+    color: var(--text-muted);
+}
+
+.btn-secondary-outline:hover {
+    background-color: #f1f5f9;
+    color: var(--text-main);
+}
+
+/* --------------------------------------------------------------------------
+   6. Sections & Clean Cards System Grid
+-------------------------------------------------------------------------- */
+.notes-dashboard-section {
+    margin-bottom: 2.5rem;
+}
+
+.section-indicator-title {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.section-indicator-title.pinned i { color: var(--accent-pin); }
+.section-indicator-title.favorites i { color: var(--accent-fav); }
+
+.notes-grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Base individual card module setup */
+.note-card-item {
+    background-color: var(--bg-sidebar);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+}
+
+.note-card-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: #cbd5e1;
+}
+
+/* Variations modifiers */
+.note-card-item.pinned-state {
+    border-color: #fed7aa;
+    background: linear-gradient(to bottom right, #ffffff, var(--accent-pin-light));
+}
+
+.note-card-item.pinned-state::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--accent-pin);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.note-card-item.favorite-state {
+    border-color: #fecdd3;
+}
+
+/* Card internal parts arrangement */
+.card-header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.card-title-text {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+.quick-action-badge-form button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: #cbd5e1;
+    transition: color var(--transition-speed);
+    padding: 0.25rem;
+}
+
+.quick-action-badge-form button:hover {
+    color: var(--text-muted);
+}
+
+.quick-action-badge-form .active-pin-btn { color: var(--accent-pin) !important; }
+.quick-action-badge-form .active-fav-btn { color: var(--accent-fav) !important; }
+
+.card-body-description {
+    color: var(--text-muted);
+    font-size: 0.925rem;
+    white-space: pre-line;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-footer-metrics {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.card-date-stamp {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.card-modification-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.card-action-trigger {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0.4rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all var(--transition-speed);
+}
+
+.card-action-trigger:hover {
+    background-color: #f1f5f9;
+    color: var(--text-main);
+}
+
+.card-action-trigger.delete-btn:hover {
+    background-color: #fef2f2;
+    color: var(--danger-color);
+}
+
+/* --------------------------------------------------------------------------
+   7. Empty Layout State Screen Styles
+-------------------------------------------------------------------------- */
+.empty-state-canvas {
+    text-align: center;
+    padding: 5rem 2rem;
+    background-color: var(--bg-sidebar);
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-lg);
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+.empty-graphic-box {
+    font-size: 3.5rem;
+    color: #cbd5e1;
+    margin-bottom: 1.5rem;
+}
+
+.empty-title-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.empty-explanation-text {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Form Views Setup (Create/Edit Framework Layout)
+-------------------------------------------------------------------------- */
+.form-container {
+    background-color: var(--bg-sidebar);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-sm);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.form-header-zone {
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.25rem;
+}
+
+.header-form-icon {
+    color: var(--primary-color);
+    margin-right: 0.5rem;
+}
+
+.form-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+}
+
+.interactive-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.form-group-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-label-text {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form-input-element,
+.form-textarea-element {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color var(--transition-speed);
+}
+
+.form-input-element:focus,
+.form-textarea-element:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.form-textarea-element {
+    resize: vertical;
+    min-height: 200px;
+}
+
+.form-input-hint {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.form-meta-timeline {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background-color: var(--bg-primary);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    flex-wrap: wrap;
+}
+
+.form-actions-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+/* --------------------------------------------------------------------------
+   9. Custom Micro Animations
+-------------------------------------------------------------------------- */
+@keyframes slideDown {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   10. Media Queries Layout Adjustments (Responsive Framework Breakpoints)
+-------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    :root {
+        --sidebar-width: 80px;
+    }
+    .sidebar {
+        width: var(--sidebar-width);
+        padding: 2rem 0.5rem;
+        align-items: center;
+    }
+    .brand-text, .menu-item span, .portfolio-tag {
+        display: none;
+    }
+    .sidebar-brand {
+        padding-left: 0;
+        justify-content: center;
+    }
+    .menu-item {
+        justify-content: center;
+        padding: 0.75rem;
+        width: 50px;
+        height: 50px;
+    }
+    .main-content {
+        margin-left: var(--sidebar-width);
+        width: calc(100% - var(--sidebar-width));
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .app-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .sidebar-brand {
+        margin-bottom: 0;
+    }
+    .sidebar-menu {
+        flex-direction: row;
+        gap: 0.5rem;
+        flex-grow: 0;
+    }
+    .menu-item {
+        width: 40px;
+        height: 40px;
+    }
+    .sidebar-footer {
+        display: none;
+    }
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 1.5rem 1rem;
+    }
+    .dashboard-header {
+        margin-bottom: 1.5rem;
+    }
+    .search-filter-bar {
+        max-width: 100%;
+    }
+    .form-container {
+        padding: 1.25rem;
+    }
+}

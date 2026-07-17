@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title if title else "Notes App" }} - Portfolio Project</title>
+    <!-- Google Fonts for clean typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for professional layout icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Application Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-note-sticky brand-icon"></i>
+                <span class="brand-text">NotesApp</span>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="{{ url_for('main.dashboard') }}" class="menu-item {% if request.endpoint == 'main.dashboard' and not request.args.get('search') %}active{% endif %}">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{{ url_for('main.create_note') }}" class="menu-item {% if request.endpoint == 'main.create_note' %}active{% endif %}">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>New Note</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <span class="portfolio-tag">Portfolio Project</span>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            <!-- Global Message Notification Banners -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-container">
+                        {% for category, message in messages %}
+                            <div class="flash-message alert-{{ category }}" id="flash-banner">
+                                <span class="flash-text">{{ message }}</span>
+                                <button type="button" class="close-flash-btn" onclick="document.getElementById('flash-banner').remove();">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Dynamic Child template views step in here -->
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <!-- Main JavaScript Logic Interactions -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Development Tools and Environments
+instance/
+.venv/
+env/
+venv/
+ENV/
+
+# Python compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local Databases
+*.db
+*.sqlite
+
+# Operating System Files
+.DS_Store
+Thumbs.db
